@@ -22,3 +22,29 @@ of density, color, and local component customization.
 - Standard and compact density with light and dark color schemes
 - Local component overrides
 - The full semantic type scale and a searchable `Icons.Regular` collection
+
+## Meta VR AI tooling
+
+With Node.js installed, run the current CLI and configure your AI agent:
+
+```sh
+npx -y metavr@latest init
+```
+
+Or install the native Meta VR CLI from the public installer:
+
+macOS / Linux:
+
+```sh
+curl -fsSL https://developers.meta.com/vr/install-cli/ | sh
+```
+
+Windows PowerShell:
+
+```powershell
+iwr -useb https://developers.meta.com/vr/install-cli/windows/ | iex
+```
+
+After a native install, run `metavr init` to configure your AI agent.
+
+The native CLI runs without Node.js; invoking it through `npx` requires Node.js. `metavr init` sets up global agent configuration; it does not rewrite checked-in project MCP files.
