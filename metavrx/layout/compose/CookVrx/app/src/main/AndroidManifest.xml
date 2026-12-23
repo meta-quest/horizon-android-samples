@@ -2,7 +2,8 @@
 <manifest
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    package="com.example.metavrx.layout.cookvrx">
+    package="com.example.metavrx.layout.cookvrx"
+    android:installLocation="auto">
 
   <!-- targetSdk is pinned to the Horizon OS platform level the sample is published against. -->
   <uses-sdk
@@ -30,13 +31,8 @@
 
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />
-        <action android:name="com.oculus.vrshell.SHELL_MAIN" />
         <category android:name="android.intent.category.LAUNCHER" />
       </intent-filter>
-
-      <meta-data
-          android:name="com.oculus.vrshell.supports_layers"
-          android:value="true" />
     </activity>
   </application>
 

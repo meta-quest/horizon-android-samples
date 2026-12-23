@@ -6,7 +6,8 @@
   LICENSE file in the root directory of this source tree.
 -->
 <manifest
-    xmlns:android="http://schemas.android.com/apk/res/android">
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:installLocation="auto">
 
   <!-- No <uses-sdk> here: AGP injects minSdk / targetSdk from the DSL in
        android/app/build.gradle.kts, and a second copy in the manifest only drifts. It did —
@@ -48,16 +49,8 @@
 
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />
-        <!-- Quest 2D shell entry point; matches the Compose Layout samples. -->
-        <action android:name="com.oculus.vrshell.SHELL_MAIN" />
         <category android:name="android.intent.category.LAUNCHER" />
       </intent-filter>
-
-      <!-- VWM uses surface layers for child windows; the 2D shell needs this
-           hint to allow the activity to render with layered surfaces. -->
-      <meta-data
-          android:name="com.oculus.vrshell.supports_layers"
-          android:value="true" />
     </activity>
   </application>
 

@@ -138,8 +138,6 @@ fun RecipeDetail(
 
 @Composable
 private fun RecipeFacts(recipe: Recipe) {
-  val colors = CookVrxTheme.colors
-  val dimensions = CookVrxTheme.dimensions
   OutlinedCard(
       modifier = Modifier.fillMaxWidth(),
       dimensions = UiSetTheme.dimensions.cards.copy(contentPadding = 0.dp),

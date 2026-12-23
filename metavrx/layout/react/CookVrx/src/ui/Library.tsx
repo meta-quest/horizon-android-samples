@@ -42,6 +42,11 @@ function columnsForWidth(width: number, dimensions: CookbookDimensions): number 
   return Math.max(1, Math.min(dimensions.libraryColumnCount, Math.floor(available / perColumn)));
 }
 
+function columnWidth(width: number, columns: number, dimensions: CookbookDimensions): number {
+  const rowWidth = width - dimensions.libraryContentPadding * 2;
+  return (rowWidth - dimensions.libraryHorizontalSpacing * (columns - 1)) / columns;
+}
+
 export type BottomRightCorner = Readonly<{fromRight: number; bottom: number}>;
 
 export function LibraryScreen({
@@ -79,6 +84,8 @@ export function LibraryScreen({
   // headset column count while the cards squash.
   const [listWidth, setListWidth] = useState(0);
   const columns = columnsForWidth(listWidth, dimensions);
+  const cardMaxWidth =
+    listWidth === 0 ? undefined : columnWidth(listWidth, columns, dimensions);
   const onLayout = (event: LayoutChangeEvent) =>
     setListWidth(event.nativeEvent.layout.width);
 
@@ -132,6 +139,7 @@ export function LibraryScreen({
           recipe={item}
           isSelected={item.id === selectedRecipeId}
           onPress={() => onRecipeSelected(item)}
+          maxWidth={cardMaxWidth}
         />
       )}
     />
@@ -244,14 +252,16 @@ function RecipeCard({
   recipe,
   isSelected,
   onPress,
+  maxWidth,
 }: {
   recipe: Recipe;
   isSelected: boolean;
   onPress: () => void;
+  maxWidth?: number;
 }): React.JSX.Element {
   const {colors, dimensions, text} = useCookVrxTheme();
   return (
-    <View style={styles.cardSlot}>
+    <View style={[styles.cardSlot, {maxWidth}]}>
       <Card
         variant="secondary"
         onPress={onPress}
