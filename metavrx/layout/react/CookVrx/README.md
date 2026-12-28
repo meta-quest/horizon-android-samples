@@ -101,7 +101,7 @@ cookvrx_rn/
 | Node.js            | 20.19.4 or newer                     |
 | Android NDK        | 27.1.12297006                        |
 | compileSdk         | 36                                   |
-| minSdk / targetSdk | 29 / 32                              |
+| minSdk / targetSdk | 29 / 34                              |
 | ABI                | `arm64-v8a` only                     |
 | Gradle             | 8.13, via the checked-in `./gradlew` |
 | Android Gradle Plugin | 8.6.1                             |

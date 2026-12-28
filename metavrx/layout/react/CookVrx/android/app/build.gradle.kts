@@ -38,7 +38,7 @@ android {
     // and the manifest merger refuses a consumer below its libraries. Every Horizon OS device is
     // well above 29 anyway.
     minSdk = 29
-    targetSdk = 35
+    targetSdk = 34
     versionCode = 1
     versionName = "1.0"
 
