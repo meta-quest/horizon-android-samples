@@ -19,7 +19,7 @@ android {
     applicationId = "com.example.metavrx.uiset.gallery"
     minSdk = 29
     //noinspection ExpiredTargetSdkVersion
-    targetSdk = 32
+    targetSdk = 34
     versionCode = 1
     versionName = "1.0"
   }
